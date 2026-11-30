@@ -54,8 +54,6 @@ Double-click the included `Run_WinOptima.bat` file. If prompted by Windows User 
 
 ### Option 2: Command Line
 ```powershell
-# Navigate to the project directory
-cd "c:\Users\shiva\Desktop\WIndows !!"
 
 # Run with Python
 python main.py
