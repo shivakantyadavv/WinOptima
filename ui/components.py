@@ -27,8 +27,6 @@ class HeaderBar(ctk.CTkFrame):
         on_elevate: Callable,
         on_restore_point: Callable,
         on_restart_explorer: Callable,
-        on_toggle_lang: Callable,
-        current_lang: str = "Hinglish",
         **kwargs
     ):
         super().__init__(master, fg_color="transparent", height=50, **kwargs)
@@ -85,20 +83,6 @@ class HeaderBar(ctk.CTkFrame):
             )
             admin_btn.pack(side="right", padx=5)
             
-        # Language Switcher
-        self.lang_btn = ctk.CTkButton(
-            right_box,
-            text=f"🌐 {current_lang}",
-            font=ctk.CTkFont(size=12),
-            fg_color=COLOR_CARD,
-            hover_color=COLOR_CARD_HOVER,
-            width=95,
-            height=28,
-            corner_radius=6,
-            command=on_toggle_lang
-        )
-        self.lang_btn.pack(side="right", padx=5)
-        
         # Quick Explorer Restart
         exp_btn = ctk.CTkButton(
             right_box,
@@ -130,7 +114,7 @@ class TweakCard(ctk.CTkFrame):
         self,
         master,
         tweak,
-        lang: str = "Hinglish",
+        lang: str = "English",
         on_toggle: Optional[Callable[[str, bool], None]] = None,
         **kwargs
     ):

@@ -17,7 +17,7 @@ from ui.components import (
 )
 
 class DebloaterView(ctk.CTkFrame):
-    def __init__(self, master, log_callback: Optional[Callable[[str], None]] = None, lang: str = "Hinglish", **kwargs):
+    def __init__(self, master, log_callback: Optional[Callable[[str], None]] = None, lang: str = "English", **kwargs):
         super().__init__(master, fg_color="transparent", **kwargs)
         self.log_callback = log_callback
         self.lang = lang

@@ -10,7 +10,7 @@ from ui.components import (
 )
 
 class SystemInfoView(ctk.CTkFrame):
-    def __init__(self, master, lang: str = "Hinglish", **kwargs):
+    def __init__(self, master, lang: str = "English", **kwargs):
         super().__init__(master, fg_color="transparent", **kwargs)
         self.lang = lang
         self._build_ui()

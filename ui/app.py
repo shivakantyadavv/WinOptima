@@ -42,7 +42,7 @@ class WinOptimaApp(ctk.CTk):
         self.configure(fg_color=COLOR_BG_DARK)
         
         self.is_admin_active = is_admin()
-        self.current_lang = "Hinglish" # Default Hinglish/English bilingual
+        self.current_lang = "English"
         self.active_tab_id = "tweaks"
         self.views = {}
         
@@ -57,8 +57,6 @@ class WinOptimaApp(ctk.CTk):
             on_elevate=self._handle_elevate,
             on_restore_point=self._handle_restore_point,
             on_restart_explorer=self._handle_restart_explorer,
-            on_toggle_lang=self._handle_toggle_lang,
-            current_lang=self.current_lang
         )
         self.header.pack(fill="x", side="top")
         
@@ -167,23 +165,3 @@ class WinOptimaApp(ctk.CTk):
         self.log("Restarting Explorer Shell...")
         import threading
         threading.Thread(target=lambda: restart_explorer(callback=self.log), daemon=True).start()
-        
-    def _handle_toggle_lang(self):
-        if self.current_lang == "Hinglish":
-            self.current_lang = "English"
-        else:
-            self.current_lang = "Hinglish"
-            
-        self.header.lang_btn.configure(text=f"🌐 {self.current_lang}")
-        
-        # Update sidebar titles
-        for item in NAV_ITEMS:
-            title = item["title_hi"] if self.current_lang == "Hinglish" else item["title_en"]
-            self.nav_buttons[item["id"]].configure(text=f"{item['icon']}  {title}")
-            
-        # Update active views
-        for v in self.views.values():
-            if hasattr(v, "update_language"):
-                v.update_language(self.current_lang)
-                
-        self.log(f"Language switched to {self.current_lang}")
