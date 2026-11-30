@@ -14,15 +14,18 @@ def is_admin() -> bool:
         return False
 
 def elevate_process():
-    """Relaunch the current script with administrator privileges via UAC prompt."""
+    """Relaunch the current script or executable with administrator privileges via UAC prompt."""
     if is_admin():
         return True
     
     # Re-launch with ShellExecuteW runas
     executable = sys.executable
-    params = f'"{os.path.abspath(sys.argv[0])}"'
-    if len(sys.argv) > 1:
-        params += " " + " ".join([f'"{arg}"' for arg in sys.argv[1:]])
+    if getattr(sys, "frozen", False):
+        params = " ".join([f'"{arg}"' for arg in sys.argv[1:]])
+    else:
+        params = f'"{os.path.abspath(sys.argv[0])}"'
+        if len(sys.argv) > 1:
+            params += " " + " ".join([f'"{arg}"' for arg in sys.argv[1:]])
     
     try:
         ret = ctypes.windll.shell32.ShellExecuteW(

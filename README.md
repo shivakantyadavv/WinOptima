@@ -49,10 +49,13 @@ Integrates with the official Windows Package Manager (Winget) to install common 
 
 ## How to Run
 
-### Option 1: Quick Launch
+### Option 1: Standalone Executable (Recommended)
+Double-click `WinOptima.exe` (no Python installation required). If prompted by Windows User Account Control (UAC), select "Yes" to provide administrator privileges required for registry and package modifications.
+
+### Option 2: Quick Launch (From Source)
 Double-click the included `Run_WinOptima.bat` file. If prompted by Windows User Account Control (UAC), select "Yes" to provide administrator privileges required for registry and package modifications.
 
-### Option 2: Command Line
+### Option 3: Command Line
 ```powershell
 
 # Run with Python

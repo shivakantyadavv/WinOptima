@@ -5,7 +5,7 @@ Safely scans and removes temp files, cache, error dumps, and empties recycle bin
 import os
 import shutil
 import ctypes
-from typing import Dict, List, Any, Callable, Tuple
+from typing import Dict, List, Any, Callable, Optional, Tuple
 
 def get_folder_size(folder_path: str) -> Tuple[int, int]:
     """Calculate total size (bytes) and file count in a directory safely."""
